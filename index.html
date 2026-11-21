@@ -323,7 +323,7 @@
   }
 
   /* ───────────── GUEST LIST ───────────── */
-  #guests { background: var(--paper-warm); }
+  #guests { background: var(--paper); }
   .pin-gate { max-width: 380px; padding: 1rem 0; }
   .pin-gate p { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 1.4rem; }
   .pin-row { display: flex; gap: 0.7rem; }
@@ -430,8 +430,8 @@
 <header>
   <svg class="monogram" viewBox="0 10 100 74" style="color:var(--sage-deep)" role="img" aria-label="J and A"><use href="#ja-monogram"/></svg>
   <nav>
-    <a href="#details">The Day</a>
     <a href="#rsvp">RSVP</a>
+    <a href="#details">The Day</a>
     <a href="#guests">Guests</a>
   </nav>
 </header>
@@ -468,50 +468,6 @@
   </div>
   <div class="hero-photo-wrap">
     <img class="hero-photo" src="photo-rsvp.jpg" alt="Jacob and Ashley at their engagement party">
-  </div>
-</section>
-
-<!-- ── DETAILS ── -->
-<section id="details">
-  <div class="inner">
-    <div class="sec-head">
-      <span class="num">i.</span>
-      <h2>The Day</h2>
-      <span class="note">Sunday, 14th March 2027</span>
-    </div>
-    <div class="detail-rows">
-
-      <div class="detail-row">
-        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke-width="1.3">
-          <circle cx="19" cy="28" r="9"/><circle cx="29" cy="28" r="9"/>
-          <path d="M24 14 l-3.5 -5 h7 z"/>
-        </svg>
-        <h3>Ceremony</h3>
-        <p class="desc">Regina Coeli Memorial Church<br><a class="addr" href="https://maps.google.com/?q=70+Ponyara+Road+Beverly+Hills+NSW+2209" target="_blank" rel="noopener">70 Ponyara Road, Beverly Hills NSW 2209</a><br>Please arrive from 12:10pm for a 12:30 start.</p>
-        <p class="when">12:30 pm</p>
-      </div>
-
-      <div class="detail-row">
-        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke-width="1.3">
-          <path d="M16 8 h16 l-2 14 a6 6 0 0 1 -12 0 z"/>
-          <path d="M24 28 v10 M17 40 h14"/>
-        </svg>
-        <h3>Reception</h3>
-        <p class="desc">Doltone House Sylvania Waters, Monte Christo Lumiere<br><a class="addr" href="https://maps.google.com/?q=223+Belgrave+Esplanade+Sylvania+Waters+NSW+2224" target="_blank" rel="noopener">223 Belgrave Esplanade, Sylvania Waters NSW 2224</a><br>Drinks on arrival, dinner and dancing to follow.</p>
-        <p class="when">6:00 pm</p>
-      </div>
-
-      <div class="detail-row">
-        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke-width="1.3">
-          <path d="M14 40 c0-14 6-22 20-30 M14 40 c8 0 16-4 18-12"/>
-          <path d="M20 30 c3 1 7 0 9-3 M25 20 c2 1 5 1 7-1"/>
-        </svg>
-        <h3>Dress</h3>
-        <p class="desc">Formal attire.</p>
-        <p class="when">—</p>
-      </div>
-
-    </div>
   </div>
 </section>
 
@@ -562,6 +518,50 @@
           <p id="rsvp-done-msg">We've got your reply — see you on the day.<br>— J &amp; A</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── DETAILS ── -->
+<section id="details">
+  <div class="inner">
+    <div class="sec-head">
+      <span class="num">i.</span>
+      <h2>The Day</h2>
+      <span class="note">Sunday, 14th March 2027</span>
+    </div>
+    <div class="detail-rows">
+
+      <div class="detail-row">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke-width="1.3">
+          <circle cx="19" cy="28" r="9"/><circle cx="29" cy="28" r="9"/>
+          <path d="M24 14 l-3.5 -5 h7 z"/>
+        </svg>
+        <h3>Ceremony</h3>
+        <p class="desc">Regina Coeli Memorial Church<br><a class="addr" href="https://maps.google.com/?q=70+Ponyara+Road+Beverly+Hills+NSW+2209" target="_blank" rel="noopener">70 Ponyara Road, Beverly Hills NSW 2209</a><br>Please arrive from 12:10pm for a 12:30 start.</p>
+        <p class="when">12:30 pm</p>
+      </div>
+
+      <div class="detail-row">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke-width="1.3">
+          <path d="M16 8 h16 l-2 14 a6 6 0 0 1 -12 0 z"/>
+          <path d="M24 28 v10 M17 40 h14"/>
+        </svg>
+        <h3>Reception</h3>
+        <p class="desc">Doltone House Sylvania Waters, Monte Christo Lumiere<br><a class="addr" href="https://maps.google.com/?q=223+Belgrave+Esplanade+Sylvania+Waters+NSW+2224" target="_blank" rel="noopener">223 Belgrave Esplanade, Sylvania Waters NSW 2224</a><br>Drinks on arrival, dinner and dancing to follow.</p>
+        <p class="when">6:00 pm</p>
+      </div>
+
+      <div class="detail-row">
+        <svg class="icon" viewBox="0 0 48 48" fill="none" stroke-width="1.3">
+          <path d="M14 40 c0-14 6-22 20-30 M14 40 c8 0 16-4 18-12"/>
+          <path d="M20 30 c3 1 7 0 9-3 M25 20 c2 1 5 1 7-1"/>
+        </svg>
+        <h3>Dress</h3>
+        <p class="desc">Formal attire.</p>
+        <p class="when">—</p>
+      </div>
+
     </div>
   </div>
 </section>
