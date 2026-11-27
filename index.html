@@ -171,7 +171,18 @@
   @media (max-width: 640px) { .sec-head .note { display: none; } }
 
   /* ───────────── DETAILS ───────────── */
-  #details { background: var(--paper-warm); }
+  #details { background: var(--paper-warm); position: relative; overflow: hidden; }
+  #details > .inner { position: relative; z-index: 1; }
+  .sprig { position: absolute; pointer-events: none; z-index: 0; opacity: 0.45; }
+  .sprig path { stroke: var(--sage); stroke-width: 1.1; fill: none; stroke-linecap: round; }
+  .sprig path.leaf { fill: var(--sage-mist); }
+  .sprig-tr { top: -40px; right: -70px; width: 190px; }
+  .sprig-bl { bottom: -70px; left: -70px; width: 170px; transform: scaleX(-1) rotate(160deg); }
+  @media (max-width: 700px) {
+    .sprig { opacity: 0.35; }
+    .sprig-tr { width: 140px; right: -40px; }
+    .sprig-bl { width: 120px; left: -45px; }
+  }
   #details .sec-head h2, #details .sec-head .note { color: var(--sage-deep); }
   #details .detail-row .desc a.addr { color: var(--sage-deep); text-decoration-color: var(--sage); }
   .detail-rows { border-top: 1px solid var(--rule); }
@@ -527,6 +538,24 @@
 
 <!-- ── DETAILS ── -->
 <section id="details">
+  <svg class="sprig sprig-tr" viewBox="0 0 120 200" aria-hidden="true">
+    <path d="M70 200 C58 140 62 80 98 6"/>
+    <path class="leaf" d="M64 168 c-24-4-36-20-33-36 c16 3 30 16 33 36z"/>
+    <path class="leaf" d="M64 136 c22-7 33-23 30-39 c-16 5-28 19-30 39z"/>
+    <path class="leaf" d="M67 104 c-22-7-30-23-25-37 c14 5 25 19 25 37z"/>
+    <path class="leaf" d="M76 76 c19-8 27-22 22-34 c-12 5-21 17-22 34z"/>
+    <path class="leaf" d="M83 50 c-17-6-23-18-19-29 c11 4 19 15 19 29z"/>
+    <path class="leaf" d="M92 26 c13-6 18-15 14-23 c-9 4-14 12-14 23z"/>
+  </svg>
+  <svg class="sprig sprig-bl" viewBox="0 0 120 200" aria-hidden="true">
+    <path d="M70 200 C58 140 62 80 98 6"/>
+    <path class="leaf" d="M64 168 c-24-4-36-20-33-36 c16 3 30 16 33 36z"/>
+    <path class="leaf" d="M64 136 c22-7 33-23 30-39 c-16 5-28 19-30 39z"/>
+    <path class="leaf" d="M67 104 c-22-7-30-23-25-37 c14 5 25 19 25 37z"/>
+    <path class="leaf" d="M76 76 c19-8 27-22 22-34 c-12 5-21 17-22 34z"/>
+    <path class="leaf" d="M83 50 c-17-6-23-18-19-29 c11 4 19 15 19 29z"/>
+    <path class="leaf" d="M92 26 c13-6 18-15 14-23 c-9 4-14 12-14 23z"/>
+  </svg>
   <div class="inner">
     <div class="sec-head">
       <span class="num">i.</span>
