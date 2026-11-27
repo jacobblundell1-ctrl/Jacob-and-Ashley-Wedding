@@ -767,6 +767,9 @@ const INVITATIONS = [
   { household: "Vicki Jones", guests: ["Vicki Jones"] },
 ];
 
+/* Google Sheet that collects RSVPs (Apps Script web app URL). Leave '' to skip. */
+const SHEET_URL = '';
+
 /* ── countdown ── */
 function tick() {
   const wedding = new Date('2027-03-14T12:30:00');
@@ -1024,6 +1027,27 @@ document.getElementById('rsvp-form').addEventListener('submit', async function(e
 
   const btn = this.querySelector('button[type="submit"]');
   btn.textContent = 'Sending…'; btn.disabled = true;
+
+  const people = [];
+  selectedInv.guests.forEach((g, n) => {
+    if (isPlusOne(g)) return;
+    const pick = document.querySelector(`input[name="p${n}"]:checked`);
+    people.push({ name: g, reply: pick && pick.value === 'yes' ? 'Attending' : 'Not attending' });
+  });
+  if (SHEET_URL) {
+    fetch(SHEET_URL, {
+      method: 'POST', mode: 'no-cors', keepalive: true,
+      body: JSON.stringify({
+        invitation: selectedInv.household,
+        attending: coming.length ? coming.join(', ') : 'Nobody',
+        not_attending: notComing.length ? notComing.join(', ') : 'Nobody',
+        number_attending: coming.length,
+        email: email || '',
+        dietary_notes: notes || '',
+        people
+      })
+    }).catch(() => {});
+  }
 
   try {
     const res = await fetch('https://formspree.io/f/mnjyvdyw', {
