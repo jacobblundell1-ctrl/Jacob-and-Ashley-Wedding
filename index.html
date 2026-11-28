@@ -389,69 +389,6 @@
     .rsvp-side { min-height: 0; aspect-ratio: 4 / 5; }
   }
 
-  /* ───────────── GUEST LIST ───────────── */
-  #guests { background: var(--paper); }
-  .pin-gate { max-width: 380px; padding: 1rem 0; }
-  .pin-gate p { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 1.4rem; }
-  .pin-row { display: flex; gap: 0.7rem; }
-  .pin-row input {
-    flex: 1; padding: 0.75rem 0.2rem;
-    border: none; border-bottom: 1px solid var(--rule);
-    background: transparent; font-size: 1.05rem; letter-spacing: 0.4em;
-    font-family: 'Inter', sans-serif; outline: none; border-radius: 0;
-  }
-  .pin-row input:focus { border-bottom-color: var(--sage); }
-  .pin-error { color: #a04434; font-size: 0.82rem; margin-top: 0.8rem; display: none; }
-
-  .gstats { display: flex; gap: 2.4rem; flex-wrap: wrap; margin-bottom: 2rem; }
-  .gstat b {
-    display: block; font-family: 'Libre Caslon Text', serif;
-    font-size: 2.1rem; font-weight: 500; color: var(--sage-deep); line-height: 1;
-  }
-  .gstat span { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
-
-  .gcontrols { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1.4rem; align-items: center; }
-  .gcontrols input {
-    flex: 1; min-width: 180px;
-    padding: 0.6rem 0.2rem;
-    border: none; border-bottom: 1px solid var(--rule);
-    background: transparent; font-family: 'Inter', sans-serif; font-size: 0.92rem;
-    outline: none; border-radius: 0;
-  }
-  .gcontrols input:focus { border-bottom-color: var(--sage); }
-
-  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-  thead th {
-    text-align: left; padding: 0.7rem 0.8rem;
-    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
-    color: var(--ink-soft); font-weight: 500;
-    border-bottom: 1px solid var(--ink);
-  }
-  tbody td { padding: 0.85rem 0.8rem; border-bottom: 1px solid var(--rule); vertical-align: middle; }
-  tbody tr:hover td { background: rgba(110,134,102,0.05); }
-  .tag {
-    font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600;
-    padding: 0.18rem 0.55rem; border: 1px solid;
-  }
-  .tag-yes { color: var(--sage-deep); border-color: var(--sage); }
-  .tag-no { color: #a04434; border-color: #c68d80; }
-  .tag-pend { color: var(--ink-soft); border-color: var(--rule); }
-  .x-btn {
-    background: none; border: none; cursor: pointer;
-    color: var(--ink-soft); font-size: 0.95rem; padding: 0.2rem 0.5rem;
-  }
-  .x-btn:hover { color: #a04434; }
-
-  .add-row { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.6rem; align-items: flex-end; }
-  .add-row input, .add-row select {
-    padding: 0.55rem 0.2rem;
-    border: none; border-bottom: 1px solid var(--rule);
-    background: transparent; font-family: 'Inter', sans-serif; font-size: 0.88rem;
-    outline: none; border-radius: 0; flex: 1; min-width: 110px;
-  }
-  .add-row input:focus, .add-row select:focus { border-bottom-color: var(--sage); }
-  .table-scroll { overflow-x: auto; }
-
   /* ───────────── FOOTER ───────────── */
   footer {
     border-top: 1px solid var(--rule);
@@ -473,7 +410,7 @@
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
   @media print {
-    header, .hero, #rsvp, #qr, footer, .gcontrols, .add-row, .pin-gate { display: none !important; }
+    header, .hero, #rsvp, #qr, footer { display: none !important; }
     section { padding: 1rem 0; background: white !important; }
   }
 </style>
@@ -508,7 +445,6 @@
   <nav>
     <a href="#rsvp">RSVP</a>
     <a href="#details">The Day</a>
-    <a href="#guests">Guests</a>
   </nav>
 </header>
 
@@ -644,56 +580,6 @@
         <p class="when">—</p>
       </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- ── GUEST LIST ── -->
-<section id="guests">
-  <div class="inner">
-    <div class="sec-head">
-      <span class="num">ii.</span>
-      <h2>Guest List</h2>
-      <span class="note">Private</span>
-    </div>
-
-    <div class="pin-gate" id="pin-gate">
-      <p>This part of the site is just for us. Enter the PIN to continue.</p>
-      <div class="pin-row">
-        <input type="password" id="pin-input" maxlength="10" placeholder="····" onkeydown="if(event.key==='Enter') checkPin()">
-        <button class="btn btn-small" onclick="checkPin()">Unlock</button>
-      </div>
-      <p class="pin-error" id="pin-error">That's not it — try again.</p>
-    </div>
-
-    <div id="guest-content" style="display:none;">
-      <div class="gstats" id="guest-stats"></div>
-      <div class="gcontrols">
-        <input type="text" id="guest-search" placeholder="Search…" oninput="renderGuests()">
-        <button class="btn btn-ghost btn-small" onclick="exportCSV()">Export CSV</button>
-        <button class="btn btn-ghost btn-small" onclick="window.print()">Print</button>
-        <button class="btn btn-ghost btn-small" onclick="lockGuests()">Lock</button>
-      </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr><th>Name</th><th>Email</th><th>Party</th><th>Reply</th><th>Notes</th><th></th></tr>
-          </thead>
-          <tbody id="guest-tbody"></tbody>
-        </table>
-      </div>
-      <div class="add-row">
-        <input type="text" id="ag-name" placeholder="Guest name">
-        <input type="email" id="ag-email" placeholder="Email">
-        <select id="ag-attending">
-          <option value="pending">Pending</option>
-          <option value="yes">Attending</option>
-          <option value="no">Declined</option>
-        </select>
-        <input type="number" id="ag-guests" min="1" max="10" value="1" style="max-width:70px" title="Party size">
-        <input type="text" id="ag-notes" placeholder="Notes">
-        <button class="btn btn-small" onclick="addGuest()">Add</button>
-      </div>
     </div>
   </div>
 </section>
@@ -854,106 +740,8 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-/* ── pin ── */
-const GUEST_PIN = '2027';
-function checkPin() {
-  if (document.getElementById('pin-input').value === GUEST_PIN) {
-    document.getElementById('pin-gate').style.display = 'none';
-    document.getElementById('guest-content').style.display = 'block';
-    sessionStorage.setItem('guest_unlocked', '1');
-    renderGuests();
-  } else {
-    document.getElementById('pin-error').style.display = 'block';
-    document.getElementById('pin-input').value = '';
-    document.getElementById('pin-input').focus();
-  }
-}
-function lockGuests() {
-  sessionStorage.removeItem('guest_unlocked');
-  document.getElementById('pin-gate').style.display = 'block';
-  document.getElementById('guest-content').style.display = 'none';
-  document.getElementById('pin-input').value = '';
-}
-
-/* ── guest data ── */
-function loadGuests() { return JSON.parse(localStorage.getItem('wedding_guests') || '[]'); }
-function saveGuests(l) { localStorage.setItem('wedding_guests', JSON.stringify(l)); }
 function escHtml(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function renderGuests() {
-  const list = loadGuests();
-  const q = (document.getElementById('guest-search')?.value || '').toLowerCase();
-  const shown = list.filter(g => g.name.toLowerCase().includes(q) || (g.email||'').toLowerCase().includes(q));
-
-  const tbody = document.getElementById('guest-tbody');
-  tbody.innerHTML = '';
-  shown.forEach(g => {
-    const i = list.indexOf(g);
-    const cls = g.attending === 'yes' ? 'tag-yes' : g.attending === 'no' ? 'tag-no' : 'tag-pend';
-    const txt = g.attending === 'yes' ? 'Attending' : g.attending === 'no' ? 'Declined' : 'Pending';
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td><strong style="font-weight:600">${escHtml(g.name)}</strong></td>
-      <td style="color:var(--ink-soft)">${escHtml(g.email || '—')}</td>
-      <td>${g.guests || 1}</td>
-      <td><span class="tag ${cls}">${txt}</span></td>
-      <td style="color:var(--ink-soft);font-size:0.84rem">${escHtml(g.notes || '')}</td>
-      <td><button class="x-btn" onclick="removeGuest(${i})" title="Remove">✕</button></td>`;
-    tbody.appendChild(tr);
-  });
-
-  const yes = list.filter(g => g.attending === 'yes');
-  const heads = yes.reduce((s,g) => s + (parseInt(g.guests)||1), 0);
-  document.getElementById('guest-stats').innerHTML = `
-    <div class="gstat"><b>${list.length}</b><span>Invited</span></div>
-    <div class="gstat"><b>${yes.length}</b><span>Replies yes</span></div>
-    <div class="gstat"><b>${heads}</b><span>Heads</span></div>
-    <div class="gstat"><b>${list.filter(g=>g.attending==='no').length}</b><span>Declined</span></div>
-    <div class="gstat"><b>${list.filter(g=>!g.attending||g.attending==='pending').length}</b><span>Pending</span></div>`;
-}
-
-function addGuest() {
-  const name = document.getElementById('ag-name').value.trim();
-  if (!name) { showToast('Enter a guest name first'); return; }
-  const list = loadGuests();
-  list.push({
-    name,
-    email: document.getElementById('ag-email').value.trim(),
-    attending: document.getElementById('ag-attending').value,
-    guests: parseInt(document.getElementById('ag-guests').value) || 1,
-    notes: document.getElementById('ag-notes').value.trim(),
-    addedAt: new Date().toISOString()
-  });
-  saveGuests(list);
-  ['ag-name','ag-email','ag-notes'].forEach(id => document.getElementById(id).value = '');
-  document.getElementById('ag-guests').value = '1';
-  document.getElementById('ag-attending').value = 'pending';
-  renderGuests();
-  showToast(name + ' added');
-}
-
-function removeGuest(i) {
-  const list = loadGuests();
-  const name = list[i]?.name;
-  list.splice(i, 1);
-  saveGuests(list);
-  renderGuests();
-  showToast(name + ' removed');
-}
-
-function exportCSV() {
-  const list = loadGuests();
-  if (!list.length) { showToast('Nothing to export yet'); return; }
-  const rows = [['Name','Email','Attending','Party Size','Notes','Added']];
-  list.forEach(g => rows.push([g.name, g.email||'', g.attending, g.guests||1, g.notes||'', g.addedAt||'']));
-  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const a = document.createElement('a');
-  a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
-  a.download = 'jacob-ashley-guest-list.csv';
-  a.click();
-  showToast('Exported');
 }
 
 /* ── rsvp: find your invitation ── */
@@ -1149,14 +937,6 @@ document.getElementById('rsvp-form').addEventListener('submit', async function(e
   els.forEach(el => io.observe(el));
 })();
 
-/* ── init ── */
-window.addEventListener('load', () => {
-  if (sessionStorage.getItem('guest_unlocked') === '1') {
-    document.getElementById('pin-gate').style.display = 'none';
-    document.getElementById('guest-content').style.display = 'block';
-  }
-  renderGuests();
-});
 </script>
 </body>
 </html>
