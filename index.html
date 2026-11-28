@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('js-reveal');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jacob & Ashley — 14 March 2027</title>
@@ -170,6 +171,18 @@
   }
   .sec-head .note { margin-left: auto; font-size: 0.72rem; color: var(--ink-soft); letter-spacing: 0.14em; text-transform: uppercase; }
   @media (max-width: 640px) { .sec-head .note { display: none; } }
+
+  /* ───────────── GENTLE MOTION ───────────── */
+  @keyframes sway { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
+  .sprig { animation: sway 7s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  .sprig:nth-of-type(2n) { animation-duration: 8.5s; animation-delay: -3s; }
+  .sprig:nth-of-type(3n) { animation-duration: 6.2s; animation-delay: -1.5s; }
+  html.js-reveal .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  html.js-reveal .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .sprig { animation: none; }
+    html.js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+  }
 
   /* ───────────── HERO VIDEO ───────────── */
   .hero-bg { position: relative; overflow: hidden; }
@@ -1108,6 +1121,17 @@ document.getElementById('rsvp-form').addEventListener('submit', async function(e
     showToast('That didn’t go through — please try again');
   }
 });
+
+/* ── fade sections in as they scroll into view ── */
+(function () {
+  if (!document.documentElement.classList.contains('js-reveal')) return;
+  const els = document.querySelectorAll('#rsvp .rsvp-wrap, #details .sec-head, #details .detail-row, footer .monogram, footer p');
+  els.forEach((el, i) => { el.classList.add('reveal'); el.style.transitionDelay = (el.classList.contains('detail-row') ? (i % 4) * 0.12 : 0) + 's'; });
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+})();
 
 /* ── init ── */
 window.addEventListener('load', () => {
