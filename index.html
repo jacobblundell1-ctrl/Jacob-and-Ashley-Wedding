@@ -80,9 +80,8 @@
   .hero {
     min-height: 100vh;
     display: grid;
-    grid-template-columns: 7fr 5fr;
-    align-items: center;
-    gap: 4rem;
+    grid-template-columns: 1fr;
+    align-items: center; justify-items: center; text-align: center;
     max-width: 1160px;
     margin: 0 auto;
     padding: 8rem 2.5rem 5rem;
@@ -99,13 +98,13 @@
     color: var(--sage);
     font-size: 0.5em;
     display: block;
-    margin: 0 0 0.05em 2.6em;
+    margin: 0 0 0.05em;
   }
-  .hero-kicker { margin-bottom: 2.2rem; display: flex; align-items: center; gap: 1rem; }
+  .hero-kicker { margin-bottom: 2.2rem; display: flex; align-items: center; justify-content: center; gap: 1rem; }
   .hero-kicker .line { width: 42px; height: 1px; background: var(--brass); }
   .hero-meta {
     margin-top: 2.6rem;
-    display: flex; gap: 2.6rem; flex-wrap: wrap;
+    display: flex; gap: 3.2rem; flex-wrap: wrap; justify-content: center;
   }
   .hero-meta div p:first-child {
     font-family: 'Libre Caslon Text', serif;
@@ -113,7 +112,10 @@
   }
   .hero-meta div p:last-child { font-size: 0.78rem; color: var(--ink-soft); letter-spacing: 0.06em; }
 
-  .hero-photo-wrap { position: relative; justify-self: end; width: 100%; max-width: 380px; }
+  .hero-photo-wrap { position: relative; width: 100%; max-width: 400px; margin: 0 auto; }
+  #us { padding: 6rem 2.5rem 7rem; position: relative; overflow-x: clip; }
+  #us .sprig-photo-bl { bottom: 30px; left: -95px; }
+  #us .sprig-photo-tr { top: -50px; }
   .hero-photo-wrap::before {
     content: '';
     position: absolute; top: -14px; left: -14px; right: -14px; bottom: -14px;
@@ -134,7 +136,7 @@
 
   .hero-count {
     margin-top: 2.8rem;
-    display: flex; align-items: baseline; gap: 0.6rem;
+    display: flex; align-items: baseline; justify-content: center; gap: 0.6rem;
     font-family: 'Libre Caslon Text', serif;
   }
   .hero-count b {
@@ -145,9 +147,9 @@
   .hero-count .dot { color: var(--brass); font-size: 1rem; }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: 3rem; padding-top: 7rem; }
-    .hero-photo-wrap { justify-self: start; max-width: 300px; }
-    .hero-names em { margin-left: 1.2em; }
+    .hero { padding-top: 7rem; min-height: 92vh; }
+    .hero-meta { gap: 1.6rem; flex-direction: column; }
+    .hero-photo-wrap { max-width: 300px; }
   }
 
   /* ───────────── SHARED SECTION ───────────── */
@@ -187,10 +189,17 @@
   /* ───────────── HERO VIDEO ───────────── */
   .hero-bg { position: relative; overflow: hidden; }
   .hero-bg > video, .hero-bg > .hero-wash { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .hero-bg > video { object-fit: cover; filter: saturate(0.8); }
-  .hero-bg > .hero-wash { background: linear-gradient(90deg, rgba(250,248,243,0.86) 0%, rgba(250,248,243,0.72) 55%, rgba(250,248,243,0.5) 100%); }
+  .hero-bg > video { object-fit: cover; }
+  .hero-bg > .hero-wash { background: radial-gradient(ellipse 65% 75% at 50% 50%, rgba(38,48,35,0.5), rgba(38,48,35,0.28)); }
   .hero-bg > .hero { position: relative; z-index: 1; }
-  @media (max-width: 860px) { .hero-bg > .hero-wash { background: rgba(250,248,243,0.78); } }
+  .hero-bg .hero-names { color: #fdfbf6; text-shadow: 0 2px 18px rgba(20,28,18,0.45); }
+  .hero-bg .hero-names em { color: #e8d6a6; }
+  .hero-bg .hero-kicker, .hero-bg .hero-meta, .hero-bg .hero-count { text-shadow: 0 1px 10px rgba(20,28,18,0.5); }
+  .hero-bg .hero-kicker .small-caps, .hero-bg .hero-meta div p, .hero-bg .hero-count b, .hero-bg .hero-count span { color: #fdfbf6; }
+  .hero-bg .hero-meta div p:last-child { color: rgba(253,251,246,0.85); }
+  .hero-bg .hero-count .dot, .hero-bg .hero-kicker .line { color: #e8d6a6; background-color: #e8d6a6; }
+  .hero-bg .hero-count .dot { background: none; }
+  @media (max-width: 860px) { .hero-bg > .hero-wash { background: rgba(38,48,35,0.45); } }
   @media (prefers-reduced-motion: reduce) { .hero-bg > video { display: none; } }
 
   /* ───────────── DETAILS ───────────── */
@@ -512,6 +521,7 @@
     <div class="hero-kicker">
       <span class="line"></span>
       <span class="small-caps">14 . 03 . 2027 &nbsp;·&nbsp; Sydney</span>
+      <span class="line"></span>
     </div>
     <h1 class="hero-names">
       Jacob
@@ -535,11 +545,6 @@
       <span class="dot">·</span>
       <b id="cd-mins">—</b><span>minutes</span>
     </div>
-  </div>
-  <div class="hero-photo-wrap">
-    <svg class="sprig sprig-photo-tr" aria-hidden="true"><use href="#sprig"/></svg>
-    <svg class="sprig sprig-photo-bl" aria-hidden="true"><use href="#sprig"/></svg>
-    <img class="hero-photo" src="photo-rsvp.jpg" alt="Jacob and Ashley at their engagement party">
   </div>
 </section>
 </div>
@@ -639,6 +644,17 @@
         <p class="when">—</p>
       </div>
 
+    </div>
+  </div>
+</section>
+
+<!-- ── PHOTO ── -->
+<section id="us">
+  <div class="inner us-inner">
+    <div class="hero-photo-wrap">
+      <svg class="sprig sprig-photo-tr" aria-hidden="true"><use href="#sprig"/></svg>
+      <svg class="sprig sprig-photo-bl" aria-hidden="true"><use href="#sprig"/></svg>
+      <img class="hero-photo" src="photo-rsvp.jpg" alt="Jacob and Ashley at their engagement party">
     </div>
   </div>
 </section>
